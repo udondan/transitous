@@ -3,7 +3,7 @@
 name: transitous
 type: server
 image: udondan/transitous:latest
-title: Transitous public transport
+title: Transitous public transport (unofficial)
 description: Finds stops, departures and connections on Transitous, the community-run public transport API, and reports for each connection whether it is cancelled, delayed or has a missed transfer. Read-only.
 secrets:
   - name: transitous.contact

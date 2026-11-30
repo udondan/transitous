@@ -20,7 +20,7 @@ cat <<EOF
 # frozen_string_literal: true
 
 class Transitous < Formula
-  desc "CLI and MCP server for public transport on Transitous, with realtime status"
+  desc "CLI and MCP server for public transport on Transitous, with realtime status (unofficial)"
   homepage "https://github.com/udondan/transitous"
   version "$version"
   license "Apache-2.0"

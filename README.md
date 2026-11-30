@@ -14,6 +14,10 @@
 [![Maintainability](https://qlty.sh/gh/udondan/projects/transitous/maintainability.svg)](https://qlty.sh/gh/udondan/projects/transitous)
 [![License](https://img.shields.io/github/license/udondan/transitous)](https://github.com/udondan/transitous/blob/main/LICENSE)
 
+> [!NOTE]
+> Unofficial community project. Not affiliated with, endorsed or authorized by
+> the Transitous project.
+
 CLI and MCP server for public transport connections and departures, using the
 [Transitous](https://transitous.org) API (MOTIS 2).
 
@@ -47,6 +51,7 @@ explains the rules.
 - [Crates](#crates)
 - [Versioning](#versioning)
 - [Data and credits](#data-and-credits)
+- [Disclaimer](#disclaimer)
 
 ## Installation
 
@@ -325,11 +330,16 @@ meant for people and can change at any time.
 Timetable and realtime data come from the
 [sources listed by Transitous](https://transitous.org/sources/). Map data ©
 [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
-Transitous is a community project run by volunteers, without any guarantee;
-this project is not affiliated with it.
-
 The feature set builds on ideas from
 [Movm/transitous-mcp](https://github.com/Movm/transitous-mcp).
+
+## Disclaimer
+
+This is an unofficial, independent open-source project and is not affiliated
+with the Transitous or MOTIS projects. Transitous is a community project run by
+volunteers, without any guarantee. The name is used only to describe
+compatibility. Use at your own risk and in accordance with the Transitous usage
+rules (see [Usage rules and limits](#usage-rules-and-limits)).
 
 ## Security and contributing
 
