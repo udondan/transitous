@@ -140,9 +140,8 @@ change is listed under every crate whose files outside `tests/` it changes. A
 crate released together with a workspace dependency that ships with it lists
 that dependency's version and entries under "Dependencies".
 
-Pull requests are merged by squash or rebase. A squash merge uses the pull
-request title as the commit message, or the commit message when the pull
-request has a single commit. A rebase merge keeps every commit. So the title
+Pull requests are merged by squash. The commit message is the pull request
+title, or the message of the only commit when there is just one, so the title
 and every commit must be conventional commits.
 `.github/workflows/pr-conventional-title.yml` checks the title.
 
