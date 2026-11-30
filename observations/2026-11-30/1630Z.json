@@ -1,0 +1,1113 @@
+{
+  "run": "2026-11-30T16:30:05Z",
+  "stops": [
+    {
+      "stopId": "de-DELFI_de:06412:1_G",
+      "n": 101,
+      "realtime": 96,
+      "cancelled": 3,
+      "tripCancelled": 3,
+      "withAlerts": 0,
+      "reasons": {
+        "NO_RT_DATA": 5,
+        "PREDICTED": 11,
+        "PROPAGATED": 85
+      },
+      "cancellations": [
+        {
+          "place": {
+            "name": "Frankfurt (Main) Hauptwache",
+            "stopId": "de-DELFI_de:06412:1:21:3",
+            "parentId": "de-DELFI_de:06412:1_G",
+            "importance": 0.016279282048344612,
+            "lat": 50.11393,
+            "lon": 8.679333,
+            "level": -4,
+            "tz": "Europe/Berlin",
+            "arrival": "2026-11-30T16:31:00Z",
+            "departure": "2026-11-30T16:31:00Z",
+            "scheduledArrival": "2026-11-30T16:31:00Z",
+            "scheduledDeparture": "2026-11-30T16:31:00Z",
+            "description": "NHeddernheim",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "SUBURBAN",
+              "SUBWAY"
+            ]
+          },
+          "mode": "SUBWAY",
+          "realTime": false,
+          "headsign": "Frankfurt (Main) Ginnheim Mitte",
+          "tripFrom": {
+            "name": "Frankfurt (Main) Südbahnhof",
+            "stopId": "de-DELFI_de:06412:912:7:10",
+            "parentId": "de-DELFI_de:06412:912_G",
+            "importance": 0.013217777945101261,
+            "lat": 50.099346000000004,
+            "lon": 8.686586000000002,
+            "level": -2,
+            "tz": "Europe/Berlin",
+            "description": "Bahnsteig (U) Einstieg",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "HIGHSPEED_RAIL",
+              "LONG_DISTANCE",
+              "NIGHT_RAIL",
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "SUBWAY",
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "tripTo": {
+            "name": "Frankfurt (Main) Ginnheim Mitte",
+            "stopId": "de-DELFI_de:06412:1309:7:1",
+            "parentId": "de-DELFI_de:06412:1309",
+            "importance": 0.002721322700381279,
+            "lat": 50.140186,
+            "lon": 8.646871999999998,
+            "tz": "Europe/Berlin",
+            "scheduledTrack": "3",
+            "track": "3",
+            "description": "U Bahn Gleis 3",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "SUBWAY",
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "agencyId": "8639",
+          "agencyName": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+          "agencyUrl": "",
+          "routeId": "de-DELFI_de:rmv:00000895:_1",
+          "routeUrl": "",
+          "directionId": "1",
+          "routeColor": "c52b1e",
+          "routeTextColor": "ffffff",
+          "tripId": "20261130_17:27_de-DELFI_3126800653",
+          "routeType": 1,
+          "routeShortName": "U1",
+          "routeLongName": "",
+          "tripShortName": "10001",
+          "displayName": "U1",
+          "pickupDropoffType": "NOT_ALLOWED",
+          "cancelled": true,
+          "tripCancelled": true,
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "source": "de_DELFI.gtfs.zip/stop_times.txt:8556208:8556227"
+        },
+        {
+          "place": {
+            "name": "Frankfurt (Main) Hauptwache",
+            "stopId": "de-DELFI_de:06412:1",
+            "importance": 0.016279282048344612,
+            "lat": 50.113926,
+            "lon": 8.678946999999999,
+            "level": -3,
+            "tz": "Europe/Berlin",
+            "arrival": "2026-11-30T16:37:00Z",
+            "departure": "2026-11-30T16:38:00Z",
+            "scheduledArrival": "2026-11-30T16:37:00Z",
+            "scheduledDeparture": "2026-11-30T16:38:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "SUBURBAN",
+              "SUBWAY"
+            ]
+          },
+          "mode": "SUBURBAN",
+          "realTime": false,
+          "headsign": "Rödermark-Ober-Roden Bahnhof",
+          "tripFrom": {
+            "name": "Frankfurt (Main) Höchst Bahnhof",
+            "stopId": "de-DELFI_de:06412:1008",
+            "importance": 0.004414553288370371,
+            "lat": 50.102634,
+            "lon": 8.542369999999998,
+            "level": 1,
+            "tz": "Europe/Berlin",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "BUS",
+              "ODM"
+            ]
+          },
+          "tripTo": {
+            "name": "Rödermark-Ober-Roden Bahnhof",
+            "stopId": "de-DELFI_de:06438:4646",
+            "importance": 0.0015248265117406845,
+            "lat": 49.97362,
+            "lon": 8.828960999999998,
+            "tz": "Europe/Berlin",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "BUS"
+            ]
+          },
+          "agencyId": "12201",
+          "agencyName": "DB Regio AG S-Bahn Rhein-Main",
+          "agencyUrl": "",
+          "routeId": "de-DELFI_de:rmv:00001314:_109",
+          "routeUrl": "",
+          "directionId": "0",
+          "routeColor": "009edd",
+          "routeTextColor": "ffffff",
+          "tripId": "20261130_17:18_de-DELFI_3501188509",
+          "routeType": 109,
+          "routeShortName": "S1",
+          "routeLongName": "",
+          "tripShortName": "036155",
+          "displayName": "S1",
+          "pickupDropoffType": "NOT_ALLOWED",
+          "cancelled": true,
+          "tripCancelled": true,
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "source": "de_DELFI.gtfs.zip/stop_times.txt:55247204:55247208"
+        },
+        {
+          "place": {
+            "name": "Frankfurt (Main) Hauptwache",
+            "stopId": "de-DELFI_de:06412:1",
+            "importance": 0.016279282048344612,
+            "lat": 50.113926,
+            "lon": 8.678946999999999,
+            "level": -3,
+            "tz": "Europe/Berlin",
+            "arrival": "2026-11-30T17:07:00Z",
+            "departure": "2026-11-30T17:08:00Z",
+            "scheduledArrival": "2026-11-30T17:07:00Z",
+            "scheduledDeparture": "2026-11-30T17:08:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "SUBURBAN",
+              "SUBWAY"
+            ]
+          },
+          "mode": "SUBURBAN",
+          "realTime": false,
+          "headsign": "Rödermark-Ober-Roden Bahnhof",
+          "tripFrom": {
+            "name": "Frankfurt (Main) Höchst Bahnhof",
+            "stopId": "de-DELFI_de:06412:1008",
+            "importance": 0.004414553288370371,
+            "lat": 50.102634,
+            "lon": 8.542369999999998,
+            "level": 1,
+            "tz": "Europe/Berlin",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "BUS",
+              "ODM"
+            ]
+          },
+          "tripTo": {
+            "name": "Rödermark-Ober-Roden Bahnhof",
+            "stopId": "de-DELFI_de:06438:4646",
+            "importance": 0.0015248265117406845,
+            "lat": 49.97362,
+            "lon": 8.828960999999998,
+            "tz": "Europe/Berlin",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "BUS"
+            ]
+          },
+          "agencyId": "12201",
+          "agencyName": "DB Regio AG S-Bahn Rhein-Main",
+          "agencyUrl": "",
+          "routeId": "de-DELFI_de:rmv:00001314:_109",
+          "routeUrl": "",
+          "directionId": "0",
+          "routeColor": "009edd",
+          "routeTextColor": "ffffff",
+          "tripId": "20261130_17:48_de-DELFI_3501188507",
+          "routeType": 109,
+          "routeShortName": "S1",
+          "routeLongName": "",
+          "tripShortName": "036157",
+          "displayName": "S1",
+          "pickupDropoffType": "NOT_ALLOWED",
+          "cancelled": true,
+          "tripCancelled": true,
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "source": "de_DELFI.gtfs.zip/stop_times.txt:55247199:55247203"
+        }
+      ]
+    },
+    {
+      "stopId": "at-Railway-Current-Reference-Data-2026_de:06412:10:16:16",
+      "n": 101,
+      "realtime": 92,
+      "cancelled": 2,
+      "tripCancelled": 2,
+      "withAlerts": 0,
+      "reasons": {
+        "NO_RT_DATA": 9,
+        "PREDICTED": 26,
+        "PROPAGATED": 66
+      },
+      "cancellations": [
+        {
+          "place": {
+            "name": "Frankfurt (Main) Hauptbahnhof/Münchener Straße",
+            "stopId": "de-DELFI_de:06412:8:1:1",
+            "importance": 0.031702227890491486,
+            "lat": 50.10691500000001,
+            "lon": 8.666449000000002,
+            "tz": "Europe/Berlin",
+            "arrival": "2026-11-30T16:30:00Z",
+            "departure": "2026-11-30T16:30:00Z",
+            "scheduledArrival": "2026-11-30T16:30:00Z",
+            "scheduledDeparture": "2026-11-30T16:30:00Z",
+            "description": "StrabNBörne",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "HIGHSPEED_RAIL",
+              "LONG_DISTANCE",
+              "COACH",
+              "NIGHT_RAIL",
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "SUBWAY",
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "mode": "TRAM",
+          "realTime": false,
+          "headsign": "Frankfurt (Main) Schießhüttenstraße",
+          "tripFrom": {
+            "name": "Frankfurt (Main) Zuckschwerdtstraße",
+            "stopId": "de-DELFI_de:06412:1002:1:1",
+            "importance": 0.00018961580644827336,
+            "lat": 50.10308,
+            "lon": 8.552570000000001,
+            "tz": "Europe/Berlin",
+            "description": "Strab Ankunft/",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "tripTo": {
+            "name": "Frankfurt (Main) Schießhüttenstraße",
+            "stopId": "de-DELFI_de:06412:1548:1:1",
+            "importance": 0.00011190016812179238,
+            "lat": 50.122086,
+            "lon": 8.772897,
+            "tz": "Europe/Berlin",
+            "description": "Strab Ausstieg",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "agencyId": "8639",
+          "agencyName": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+          "agencyUrl": "",
+          "routeId": "de-DELFI_de:rmv:00000815:_0",
+          "routeUrl": "",
+          "directionId": "0",
+          "routeColor": "fec10c",
+          "routeTextColor": "000000",
+          "tripId": "20261130_17:01_de-DELFI_3031892483",
+          "routeType": 0,
+          "routeShortName": "11",
+          "routeLongName": "",
+          "tripShortName": "110012",
+          "displayName": "11",
+          "pickupDropoffType": "NOT_ALLOWED",
+          "cancelled": true,
+          "tripCancelled": true,
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "source": "de_DELFI.gtfs.zip/stop_times.txt:2111237:2111277"
+        },
+        {
+          "place": {
+            "name": "Frankfurt (Main) Hauptbahnhof tief",
+            "stopId": "de-DELFI_de:06412:7010",
+            "importance": 0.031702227890491486,
+            "lat": 50.107110000000006,
+            "lon": 8.662561,
+            "level": -3,
+            "tz": "Europe/Berlin",
+            "arrival": "2026-11-30T16:33:00Z",
+            "departure": "2026-11-30T16:34:00Z",
+            "scheduledArrival": "2026-11-30T16:33:00Z",
+            "scheduledDeparture": "2026-11-30T16:34:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "HIGHSPEED_RAIL",
+              "LONG_DISTANCE",
+              "COACH",
+              "NIGHT_RAIL",
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "SUBWAY",
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "mode": "SUBURBAN",
+          "realTime": false,
+          "headsign": "Rödermark-Ober-Roden Bahnhof",
+          "tripFrom": {
+            "name": "Frankfurt (Main) Höchst Bahnhof",
+            "stopId": "de-DELFI_de:06412:1008",
+            "importance": 0.004414553288370371,
+            "lat": 50.102634,
+            "lon": 8.542369999999998,
+            "level": 1,
+            "tz": "Europe/Berlin",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "BUS",
+              "ODM"
+            ]
+          },
+          "tripTo": {
+            "name": "Rödermark-Ober-Roden Bahnhof",
+            "stopId": "de-DELFI_de:06438:4646",
+            "importance": 0.0015248265117406845,
+            "lat": 49.97362,
+            "lon": 8.828960999999998,
+            "tz": "Europe/Berlin",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "BUS"
+            ]
+          },
+          "agencyId": "12201",
+          "agencyName": "DB Regio AG S-Bahn Rhein-Main",
+          "agencyUrl": "",
+          "routeId": "de-DELFI_de:rmv:00001314:_109",
+          "routeUrl": "",
+          "directionId": "0",
+          "routeColor": "009edd",
+          "routeTextColor": "ffffff",
+          "tripId": "20261130_17:18_de-DELFI_3501188509",
+          "routeType": 109,
+          "routeShortName": "S1",
+          "routeLongName": "",
+          "tripShortName": "036155",
+          "displayName": "S1",
+          "pickupDropoffType": "NOT_ALLOWED",
+          "cancelled": true,
+          "tripCancelled": true,
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "source": "de_DELFI.gtfs.zip/stop_times.txt:55247204:55247208"
+        }
+      ]
+    },
+    {
+      "stopId": "de-DELFI_de:06412:510_G",
+      "n": 101,
+      "realtime": 97,
+      "cancelled": 2,
+      "tripCancelled": 2,
+      "withAlerts": 0,
+      "reasons": {
+        "NO_RT_DATA": 4,
+        "PREDICTED": 10,
+        "PROPAGATED": 87
+      },
+      "cancellations": [
+        {
+          "place": {
+            "name": "Frankfurt (Main) Konstablerwache",
+            "stopId": "de-DELFI_de:06412:510_G",
+            "importance": 0.0159015916287899,
+            "lat": 50.11462399999999,
+            "lon": 8.687097999999999,
+            "level": -3,
+            "tz": "Europe/Berlin",
+            "arrival": "2026-11-30T16:39:00Z",
+            "departure": "2026-11-30T16:39:00Z",
+            "scheduledArrival": "2026-11-30T16:39:00Z",
+            "scheduledDeparture": "2026-11-30T16:39:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "SUBURBAN",
+              "SUBWAY",
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "mode": "SUBURBAN",
+          "realTime": false,
+          "headsign": "Rödermark-Ober-Roden Bahnhof",
+          "tripFrom": {
+            "name": "Frankfurt (Main) Höchst Bahnhof",
+            "stopId": "de-DELFI_de:06412:1008",
+            "importance": 0.004414553288370371,
+            "lat": 50.102634,
+            "lon": 8.542369999999998,
+            "level": 1,
+            "tz": "Europe/Berlin",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "BUS",
+              "ODM"
+            ]
+          },
+          "tripTo": {
+            "name": "Rödermark-Ober-Roden Bahnhof",
+            "stopId": "de-DELFI_de:06438:4646",
+            "importance": 0.0015248265117406845,
+            "lat": 49.97362,
+            "lon": 8.828960999999998,
+            "tz": "Europe/Berlin",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "REGIONAL_RAIL",
+              "SUBURBAN",
+              "BUS"
+            ]
+          },
+          "agencyId": "12201",
+          "agencyName": "DB Regio AG S-Bahn Rhein-Main",
+          "agencyUrl": "",
+          "routeId": "de-DELFI_de:rmv:00001314:_109",
+          "routeUrl": "",
+          "directionId": "0",
+          "routeColor": "009edd",
+          "routeTextColor": "ffffff",
+          "tripId": "20261130_17:18_de-DELFI_3501188509",
+          "routeType": 109,
+          "routeShortName": "S1",
+          "routeLongName": "",
+          "tripShortName": "036155",
+          "displayName": "S1",
+          "pickupDropoffType": "NOT_ALLOWED",
+          "cancelled": true,
+          "tripCancelled": true,
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "source": "de_DELFI.gtfs.zip/stop_times.txt:55247204:55247208"
+        },
+        {
+          "place": {
+            "name": "Frankfurt (Main) Konstablerwache",
+            "stopId": "de-DELFI_de:06412:510:3:9",
+            "importance": 0.0159015916287899,
+            "lat": 50.114596999999996,
+            "lon": 8.687968999999999,
+            "level": -2,
+            "tz": "Europe/Berlin",
+            "arrival": "2026-11-30T16:41:00Z",
+            "departure": "2026-11-30T16:41:00Z",
+            "scheduledArrival": "2026-11-30T16:41:00Z",
+            "scheduledDeparture": "2026-11-30T16:41:00Z",
+            "description": "Strab NHessendenkmal",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "SUBURBAN",
+              "SUBWAY",
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "mode": "TRAM",
+          "realTime": false,
+          "headsign": "Frankfurt (Main) Gravensteiner-Platz",
+          "tripFrom": {
+            "name": "Offenbach (Main)-Westend Offenbach Stadtgrenze",
+            "stopId": "de-DELFI_de:06413:2698:1:1",
+            "importance": 0.00008691213588463143,
+            "lat": 50.101936,
+            "lon": 8.745064999999999,
+            "tz": "Europe/Berlin",
+            "description": "Of-Landstr. Strab",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "departureTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "tripTo": {
+            "name": "Frankfurt (Main) Gravensteiner-Platz",
+            "stopId": "de-DELFI_de:06412:1969:31:31",
+            "importance": 0.00008915180660551414,
+            "lat": 50.15505,
+            "lon": 8.698773999999998,
+            "tz": "Europe/Berlin",
+            "description": "Gleis 1",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "NO_RT_DATA",
+            "modes": [
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "agencyId": "8639",
+          "agencyName": "Stadtwerke Verkehrsgesellschaft Frankfurt",
+          "agencyUrl": "",
+          "routeId": "de-DELFI_de:rmv:00000821:_0",
+          "routeUrl": "",
+          "directionId": "1",
+          "routeColor": "faa519",
+          "routeTextColor": "ffffff",
+          "tripId": "20261130_17:19_de-DELFI_3487090198",
+          "routeType": 0,
+          "routeShortName": "18",
+          "routeLongName": "",
+          "tripShortName": "180005",
+          "displayName": "18",
+          "pickupDropoffType": "NOT_ALLOWED",
+          "cancelled": true,
+          "tripCancelled": true,
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "source": "de_DELFI.gtfs.zip/stop_times.txt:1985750:1985775"
+        }
+      ]
+    },
+    {
+      "stopId": "de-DELFI_de:06412:1201",
+      "n": 103,
+      "realtime": 93,
+      "cancelled": 0,
+      "tripCancelled": 0,
+      "withAlerts": 11,
+      "reasons": {
+        "NO_RT_DATA": 10,
+        "PREDICTED": 12,
+        "PROPAGATED": 81
+      },
+      "cancellations": []
+    }
+  ],
+  "comparisons": [
+    {
+      "tripId": "20261130_17:18_de-DELFI_3501188509",
+      "from": "de-DELFI_de:06412:1",
+      "to": "de-DELFI_de:06412:510_G",
+      "time": "2026-11-30T16:36:00Z",
+      "realtime": [
+        {
+          "startTime": "2026-11-30T16:36:00Z",
+          "endTime": "2026-11-30T16:37:00Z",
+          "legs": [
+            {
+              "displayName": "S9",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_16:39_de-DELFI_3498812294",
+              "startTime": "2026-11-30T16:36:00Z",
+              "scheduledStartTime": "2026-11-30T16:33:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:38:00Z",
+          "endTime": "2026-11-30T16:40:00Z",
+          "legs": [
+            {
+              "displayName": "U6",
+              "mode": "SUBWAY",
+              "tripId": "20261130_17:27_de-DELFI_3031889992",
+              "startTime": "2026-11-30T16:38:00Z",
+              "scheduledStartTime": "2026-11-30T16:38:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:41:00Z",
+          "endTime": "2026-11-30T16:42:00Z",
+          "legs": [
+            {
+              "displayName": "S3",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_17:11_de-DELFI_3501189310",
+              "startTime": "2026-11-30T16:41:00Z",
+              "scheduledStartTime": "2026-11-30T16:41:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:42:00Z",
+          "endTime": "2026-11-30T16:44:00Z",
+          "legs": [
+            {
+              "displayName": "U7",
+              "mode": "SUBWAY",
+              "tripId": "20261130_17:28_de-DELFI_3031890609",
+              "startTime": "2026-11-30T16:42:00Z",
+              "scheduledStartTime": "2026-11-30T16:42:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:46:00Z",
+          "endTime": "2026-11-30T16:47:00Z",
+          "legs": [
+            {
+              "displayName": "S5",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_17:19_de-DELFI_3501183673",
+              "startTime": "2026-11-30T16:46:00Z",
+              "scheduledStartTime": "2026-11-30T16:46:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:47:00Z",
+          "endTime": "2026-11-30T16:48:00Z",
+          "legs": [
+            {
+              "displayName": "S2",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_17:03_de-DELFI_3501182647",
+              "startTime": "2026-11-30T16:47:00Z",
+              "scheduledStartTime": "2026-11-30T16:43:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:50:00Z",
+          "endTime": "2026-11-30T16:51:00Z",
+          "legs": [
+            {
+              "displayName": "S8",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_16:48_de-DELFI_3501185320",
+              "startTime": "2026-11-30T16:50:00Z",
+              "scheduledStartTime": "2026-11-30T16:48:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        }
+      ],
+      "annotation_only": [
+        {
+          "startTime": "2026-11-30T16:38:00Z",
+          "endTime": "2026-11-30T16:39:00Z",
+          "legs": [
+            {
+              "displayName": "S1",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_17:18_de-DELFI_3501188509",
+              "startTime": "2026-11-30T16:38:00Z",
+              "scheduledStartTime": "2026-11-30T16:38:00Z",
+              "realTime": false,
+              "cancelled": true,
+              "fromCancelled": true,
+              "pickup": "NOT_ALLOWED",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:41:00Z",
+          "endTime": "2026-11-30T16:42:00Z",
+          "legs": [
+            {
+              "displayName": "S3",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_17:11_de-DELFI_3501189310",
+              "startTime": "2026-11-30T16:41:00Z",
+              "scheduledStartTime": "2026-11-30T16:41:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:43:00Z",
+          "endTime": "2026-11-30T16:44:00Z",
+          "legs": [
+            {
+              "displayName": "S2",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_17:03_de-DELFI_3501182647",
+              "startTime": "2026-11-30T16:47:00Z",
+              "scheduledStartTime": "2026-11-30T16:43:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:46:00Z",
+          "endTime": "2026-11-30T16:47:00Z",
+          "legs": [
+            {
+              "displayName": "S5",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_17:19_de-DELFI_3501183673",
+              "startTime": "2026-11-30T16:46:00Z",
+              "scheduledStartTime": "2026-11-30T16:46:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:48:00Z",
+          "endTime": "2026-11-30T16:49:00Z",
+          "legs": [
+            {
+              "displayName": "S8",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_16:48_de-DELFI_3501185320",
+              "startTime": "2026-11-30T16:50:00Z",
+              "scheduledStartTime": "2026-11-30T16:48:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:50:00Z",
+          "endTime": "2026-11-30T16:51:00Z",
+          "legs": [
+            {
+              "displayName": "S6",
+              "mode": "SUBURBAN",
+              "tripId": "20261130_17:17_de-DELFI_3501186783",
+              "startTime": "2026-11-30T16:54:00Z",
+              "scheduledStartTime": "2026-11-30T16:50:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        }
+      ],
+      "in_realtime": false,
+      "in_annotation_only": true,
+      "cancelled_realtime": null,
+      "cancelled_annotation_only": true
+    },
+    {
+      "tripId": "20261130_17:19_de-DELFI_3487090198",
+      "from": "de-DELFI_de:06412:510:3:9",
+      "to": "de-DELFI_de:06412:504:4:4",
+      "time": "2026-11-30T16:39:00Z",
+      "realtime": [
+        {
+          "startTime": "2026-11-30T16:46:00Z",
+          "endTime": "2026-11-30T16:48:00Z",
+          "legs": [
+            {
+              "displayName": "12",
+              "mode": "TRAM",
+              "tripId": "20261130_17:09_de-DELFI_3031892646",
+              "startTime": "2026-11-30T16:46:00Z",
+              "scheduledStartTime": "2026-11-30T16:46:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:51:00Z",
+          "endTime": "2026-11-30T16:53:00Z",
+          "legs": [
+            {
+              "displayName": "18",
+              "mode": "TRAM",
+              "tripId": "20261130_17:29_de-DELFI_3487090199",
+              "startTime": "2026-11-30T16:51:00Z",
+              "scheduledStartTime": "2026-11-30T16:51:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:56:00Z",
+          "endTime": "2026-11-30T16:58:00Z",
+          "legs": [
+            {
+              "displayName": "12",
+              "mode": "TRAM",
+              "tripId": "20261130_17:19_de-DELFI_3031892780",
+              "startTime": "2026-11-30T16:56:00Z",
+              "scheduledStartTime": "2026-11-30T16:56:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:57:00Z",
+          "endTime": "2026-11-30T17:00:00Z",
+          "legs": [
+            {
+              "displayName": "30",
+              "mode": "BUS",
+              "tripId": "20261130_17:09_de-DELFI_3031898425",
+              "startTime": "2026-11-30T16:57:00Z",
+              "scheduledStartTime": "2026-11-30T16:26:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        }
+      ],
+      "annotation_only": [
+        {
+          "startTime": "2026-11-30T16:41:00Z",
+          "endTime": "2026-11-30T16:43:00Z",
+          "legs": [
+            {
+              "displayName": "18",
+              "mode": "TRAM",
+              "tripId": "20261130_17:19_de-DELFI_3487090198",
+              "startTime": "2026-11-30T16:41:00Z",
+              "scheduledStartTime": "2026-11-30T16:41:00Z",
+              "realTime": false,
+              "cancelled": true,
+              "fromCancelled": true,
+              "pickup": "NOT_ALLOWED",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:46:00Z",
+          "endTime": "2026-11-30T16:48:00Z",
+          "legs": [
+            {
+              "displayName": "12",
+              "mode": "TRAM",
+              "tripId": "20261130_17:09_de-DELFI_3031892646",
+              "startTime": "2026-11-30T16:46:00Z",
+              "scheduledStartTime": "2026-11-30T16:46:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:51:00Z",
+          "endTime": "2026-11-30T16:53:00Z",
+          "legs": [
+            {
+              "displayName": "18",
+              "mode": "TRAM",
+              "tripId": "20261130_17:29_de-DELFI_3487090199",
+              "startTime": "2026-11-30T16:51:00Z",
+              "scheduledStartTime": "2026-11-30T16:51:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        },
+        {
+          "startTime": "2026-11-30T16:56:00Z",
+          "endTime": "2026-11-30T16:58:00Z",
+          "legs": [
+            {
+              "displayName": "12",
+              "mode": "TRAM",
+              "tripId": "20261130_17:19_de-DELFI_3031892780",
+              "startTime": "2026-11-30T16:56:00Z",
+              "scheduledStartTime": "2026-11-30T16:56:00Z",
+              "realTime": true,
+              "cancelled": false,
+              "fromCancelled": false,
+              "pickup": "NORMAL",
+              "alerts": 0
+            }
+          ]
+        }
+      ],
+      "in_realtime": false,
+      "in_annotation_only": true,
+      "cancelled_realtime": null,
+      "cancelled_annotation_only": true
+    }
+  ],
+  "errors": []
+}
