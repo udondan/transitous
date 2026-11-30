@@ -26,9 +26,13 @@ It keeps these files on your machine:
 - `usage.json` in `~/.local/state/transitous` (or below `$XDG_STATE_HOME`,
   or `%LOCALAPPDATA%` on Windows): the times of the requests of the last 24
   hours, to keep to the limits.
-- A cache of API responses for up to an hour in `~/.cache/transitous` on
-  Linux, `~/Library/Caches/transitous` on macOS or below `%LOCALAPPDATA%` on
-  Windows. `--no-cache` or `TRANSITOUS_NO_CACHE` turns it off.
+- A cache of API responses in `~/.cache/transitous` on Linux,
+  `~/Library/Caches/transitous` on macOS or below `%LOCALAPPDATA%` on
+  Windows. An entry is used for up to an hour. Expired entries are removed
+  only when a later request writes to the cache, so after the last use the
+  files, with the stops or coordinates in their request URLs, stay until you
+  delete the directory. `--no-cache` or `TRANSITOUS_NO_CACHE` turns the cache
+  off but leaves existing files in place.
 - The log file that `TRANSITOUS_LOG_FILE` names, if set. On Unix it is
   written with mode 0600, also if it existed with other permissions.
 
