@@ -1,7 +1,7 @@
 [package]
 name = "motis-sim"
 version = "1.0.0"
-description = "Fake MOTIS 2 server for tests, serving recorded Transitous responses with injected cancellations, delays and errors"
+description = "Fake MOTIS 2 server for tests, serving recorded Transitous responses with injected cancellations, delays and errors (unofficial, not affiliated with the Transitous project)"
 keywords = ["motis", "transitous", "public-transport", "testing", "mock"]
 categories = ["development-tools::testing"]
 readme = "README.md"
