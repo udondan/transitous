@@ -606,3 +606,13 @@
 2026-11-30T07:30:10Z 200 /api/v6/trip?tripId=20261130_08%3A50_de-DELFI_3500779247
 2026-11-30T07:30:10Z 200 /api/v6/plan?fromPlace=de-DELFI_de%3A06412%3A10&toPlace=de-DELFI_de%3A06412%3A912&time=2026-11-30T07:48:00Z&numItineraries=4&detailedTransfers=false&realtimeMode=REALTIME
 2026-11-30T07:30:10Z 200 /api/v6/plan?fromPlace=de-DELFI_de%3A06412%3A10&toPlace=de-DELFI_de%3A06412%3A912&time=2026-11-30T07:48:00Z&numItineraries=4&detailedTransfers=false&realtimeMode=REALTIME_ANNOTATION_ONLY
+2026-11-30T08:00:07Z 200 /api/v6/stoptimes?stopId=de-DELFI_de%3A06412%3A1_G&n=100
+2026-11-30T08:00:07Z 200 /api/v6/stoptimes?stopId=at-Railway-Current-Reference-Data-2026_de%3A06412%3A10%3A16%3A16&n=100
+2026-11-30T08:00:07Z 200 /api/v6/stoptimes?stopId=de-DELFI_de%3A06412%3A510_G&n=100
+2026-11-30T08:00:07Z 200 /api/v6/stoptimes?stopId=de-DELFI_de%3A06412%3A1201&n=100
+2026-11-30T08:00:07Z 200 /api/v6/trip?tripId=20261130_08%3A43_de-DELFI_3501187766
+2026-11-30T08:00:08Z 200 /api/v6/plan?fromPlace=de-DELFI_de%3A06412%3A1&toPlace=de-DELFI_de%3A06412%3A11&time=2026-11-30T08:21:00Z&numItineraries=4&detailedTransfers=false&realtimeMode=REALTIME
+2026-11-30T08:00:08Z 200 /api/v6/plan?fromPlace=de-DELFI_de%3A06412%3A1&toPlace=de-DELFI_de%3A06412%3A11&time=2026-11-30T08:21:00Z&numItineraries=4&detailedTransfers=false&realtimeMode=REALTIME_ANNOTATION_ONLY
+2026-11-30T08:00:08Z 200 /api/v6/trip?tripId=20261130_09%3A09_de-DELFI_3500796213
+2026-11-30T08:00:08Z 200 /api/v6/plan?fromPlace=de-DELFI_de%3A06412%3A10&toPlace=de-DELFI_de%3A06412%3A1830&time=2026-11-30T08:07:00Z&numItineraries=4&detailedTransfers=false&realtimeMode=REALTIME
+2026-11-30T08:00:08Z 200 /api/v6/plan?fromPlace=de-DELFI_de%3A06412%3A10&toPlace=de-DELFI_de%3A06412%3A1830&time=2026-11-30T08:07:00Z&numItineraries=4&detailedTransfers=false&realtimeMode=REALTIME_ANNOTATION_ONLY
