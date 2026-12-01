@@ -1,0 +1,152 @@
+{
+  "run": "2026-12-01T10:30:05Z",
+  "stops": [
+    {
+      "stopId": "de-DELFI_de:06412:1_G",
+      "n": 101,
+      "realtime": 98,
+      "cancelled": 0,
+      "tripCancelled": 0,
+      "withAlerts": 0,
+      "reasons": {
+        "NO_RT_DATA": 3,
+        "PREDICTED": 12,
+        "PROPAGATED": 86
+      },
+      "cancellations": []
+    },
+    {
+      "stopId": "at-Railway-Current-Reference-Data-2026_de:06412:10:16:16",
+      "n": 100,
+      "realtime": 100,
+      "cancelled": 0,
+      "tripCancelled": 0,
+      "withAlerts": 22,
+      "reasons": {
+        "PREDICTED": 29,
+        "PROPAGATED": 71
+      },
+      "cancellations": []
+    },
+    {
+      "stopId": "de-DELFI_de:06412:510_G",
+      "n": 101,
+      "realtime": 101,
+      "cancelled": 0,
+      "tripCancelled": 0,
+      "withAlerts": 0,
+      "reasons": {
+        "PREDICTED": 6,
+        "PROPAGATED": 95
+      },
+      "cancellations": []
+    },
+    {
+      "stopId": "de-DELFI_de:06412:1201",
+      "n": 105,
+      "realtime": 103,
+      "cancelled": 1,
+      "tripCancelled": 0,
+      "withAlerts": 11,
+      "reasons": {
+        "NO_RT_DATA": 2,
+        "PREDICTED": 20,
+        "PROPAGATED": 83
+      },
+      "cancellations": [
+        {
+          "place": {
+            "name": "Frankfurt (Main) Bockenheimer Warte",
+            "stopId": "de-DELFI_de:06412:1201:9:9",
+            "importance": 0.006795339751988649,
+            "lat": 50.12032000000001,
+            "lon": 8.651283,
+            "tz": "Europe/Berlin",
+            "arrival": "2026-12-01T10:36:00Z",
+            "departure": "2026-12-01T10:36:00Z",
+            "scheduledArrival": "2026-12-01T10:35:00Z",
+            "scheduledDeparture": "2026-12-01T10:35:00Z",
+            "scheduledTrack": "A",
+            "track": "A",
+            "description": "NAdal/Jul Bus BoL | NAdalb.-/Schloß",
+            "vertexType": "TRANSIT",
+            "pickupType": "NOT_ALLOWED",
+            "dropoffType": "NOT_ALLOWED",
+            "cancelled": true,
+            "arrivalTimestampReason": "PROPAGATED",
+            "departureTimestampReason": "PROPAGATED",
+            "modes": [
+              "SUBWAY",
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "mode": "BUS",
+          "realTime": true,
+          "headsign": "Frankfurt (Main) Westbahnhof",
+          "tripFrom": {
+            "name": "Frankfurt (Main) Hainer Weg",
+            "stopId": "de-DELFI_de:06412:1702:2:3",
+            "importance": 0.00011842123785754666,
+            "lat": 50.08467999999999,
+            "lon": 8.698208999999999,
+            "tz": "Europe/Berlin",
+            "description": "NSachenhäuser Warte B",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "departureTimestampReason": "PREDICTED",
+            "modes": [
+              "RIDE_SHARING",
+              "BUS"
+            ]
+          },
+          "tripTo": {
+            "name": "Frankfurt (Main) Konstablerwache",
+            "stopId": "de-DELFI_de:06412:510:3:10",
+            "importance": 0.0159015916287899,
+            "lat": 50.114596999999996,
+            "lon": 8.687968999999999,
+            "level": -2,
+            "tz": "Europe/Berlin",
+            "description": "Bus NHessendenkmal/Scheffeleck",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "arrivalTimestampReason": "PROPAGATED",
+            "departureTimestampReason": "PROPAGATED",
+            "modes": [
+              "SUBURBAN",
+              "SUBWAY",
+              "TRAM",
+              "BUS"
+            ]
+          },
+          "agencyId": "8730",
+          "agencyName": "In-der-City-Bus",
+          "agencyUrl": "",
+          "routeId": "de-DELFI_de:rmv:00000836:_3",
+          "routeUrl": "",
+          "directionId": "1",
+          "tripId": "20261201_10:55_de-DELFI_3031912873",
+          "routeType": 3,
+          "routeShortName": "M36",
+          "routeLongName": "",
+          "tripShortName": "4360003",
+          "displayName": "M36",
+          "pickupDropoffType": "NOT_ALLOWED",
+          "cancelled": true,
+          "tripCancelled": false,
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "source": "de_DELFI.gtfs.zip/stop_times.txt:24191130:24191157"
+        }
+      ]
+    }
+  ],
+  "comparisons": [],
+  "errors": []
+}
