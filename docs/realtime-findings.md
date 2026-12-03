@@ -20,7 +20,7 @@ These are observations of how the public Transitous API (MOTIS v2.11.4, API `v6`
 For the same query, from Hbf to Hauptwache with `transitModes=SUBURBAN`, there were two cases:
 
 | `realtimeMode` | Cancelled S9 | Delayed trains |
-|---|---|---|
+| --- | --- | --- |
 | `REALTIME` (default) | **missing** from the results | offered at their actual time (e.g. S2 scheduled 19:39, actual 20:02) |
 | `REALTIME_ANNOTATION_ONLY` | **included**, with `leg.cancelled`, `from.cancelled`, `from.pickupType: NOT_ALLOWED`, `realTime: false` | only offered at their scheduled slot |
 

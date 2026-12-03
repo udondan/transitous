@@ -11,7 +11,7 @@ do the files that `codecov.yml` ignores.
 """
 
 import re
-import subprocess
+import subprocess  # nosec B404  # only runs git with fixed, literal arguments
 import sys
 from pathlib import Path
 
@@ -20,8 +20,14 @@ IGNORED: set[str] = set()
 
 
 def git(*args):
-    return subprocess.run(
-        ["git", *args], check=True, capture_output=True, text=True
+    # Fixed command, no shell, and args are literals from this script, not
+    # input; `git` is resolved from PATH on purpose, so the build uses the
+    # runner's git.
+    return subprocess.run(  # noqa: S603,S607  # nosec B603 B607
+        ["git", *args],
+        check=True,
+        capture_output=True,
+        text=True,
     ).stdout
 
 
