@@ -2,36 +2,38 @@
 
 ## Setup
 
-You need a Rust stable toolchain (rustup recommended) and, for the git hooks,
-[qlty](https://docs.qlty.sh/cli/quickstart), `jq`, [mise](https://mise.jdx.dev)
-and Docker.
+You need a Rust stable toolchain (rustup recommended) and
+[mise](https://mise.jdx.dev), which runs the tasks of this repository;
+`mise tasks` lists them. The git hooks also need
+[qlty](https://docs.qlty.sh/cli/quickstart), `jq` and Docker.
 
 ```sh
-make hooks
-make lint test
+mise run hooks
+mise run lint
+mise run test
 ```
 
-`make hooks` installs two git hooks:
+`mise run hooks` installs two git hooks:
 
 - pre-commit runs the qlty checks of CI, `cargo fmt --check` and blocks code
   smells that are new against `origin/main`. When a commit changes `.github/`
   or `mise.toml`, it also runs actionlint (with shellcheck) and zizmor in the
   versions of `mise.toml`, like CI.
-- pre-push runs `make coverage` (see Tests).
+- pre-push runs `mise run coverage` (see Tests).
 
-Where rustup is installed, `make` and the hooks put its stable toolchain first
-in PATH, so clippy and rustfmt are the versions of CI. An older toolchain,
-like Homebrew's, misses new lints that then only fail in CI.
+Where rustup is installed, the `mise` tasks and the hooks put its stable
+toolchain first in PATH, so clippy and rustfmt are the versions of CI. An
+older toolchain, like Homebrew's, misses new lints that then only fail in CI.
 
 ## Checks
 
-- `make lint`: `cargo fmt --check` and clippy with `-D warnings`, once
+- `mise run lint`: `cargo fmt --check` and clippy with `-D warnings`, once
   without features and once with `--all-features`. The workspace enables
   `clippy::pedantic` and forbids `unsafe_code`.
-- `make test`: `cargo test --workspace --all-features`.
+- `mise run test`: `cargo test --workspace --all-features`.
 - One test: `cargo test -p <crate> --test <file> -- <name>`.
 
-`make lint test` must pass before a pull request.
+`mise run lint` and `mise run test` must pass before a pull request.
 
 The CI job `tdqs` lints the MCP tool list in
 `crates/transitous/tests/data/mcp-tools.json` with
@@ -44,7 +46,7 @@ mise exec -- tdqs lint --file crates/transitous/tests/data/mcp-tools.json --fail
 
 That file is also a golden file: a test compares the tool list of the server
 with it. After a deliberate change to a tool, check the difference and update
-it with `TRANSITOUS_UPDATE_GOLDEN=1 make test`.
+it with `TRANSITOUS_UPDATE_GOLDEN=1 mise run test`.
 
 ## Tests
 
@@ -55,10 +57,10 @@ and errors. Nothing in CI talks to the real API either.
 
 Every changed line must be covered by tests, as the patch status of Codecov
 checks on pull requests. The coverage of the whole project may drop by at
-most 1 %. `make coverage` checks the changed lines against `origin/main`
+most 1 %. `mise run coverage` checks the changed lines against `origin/main`
 locally, with `scripts/patch-coverage.py`. It measures in a Linux container
 (needs Docker), because CI measures on Linux, which counts lines that macOS
-does not, like error paths. `TRANSITOUS_COVERAGE=native make coverage` uses
+does not, like error paths. `TRANSITOUS_COVERAGE=native mise run coverage` uses
 the local `cargo-llvm-cov` instead. Run it before every push; the pre-push
 hook does.
 
@@ -70,15 +72,15 @@ User-Agent with a contact, no retry loops, no load tests. Keep calls against
 it to what you need to check a change by hand, always with your own contact,
 and never in loops or scripts that run unattended.
 
-`make live` checks a build against the real API with four requests (a stop
+`mise run live` checks a build against the real API with four requests (a stop
 search, departures, a trip and a journey from Frankfurt Hauptwache), with the
 contact from `TRANSITOUS_CONTACT` and without the cache:
 
 ```sh
-TRANSITOUS_CONTACT=mailto:you@example.org make live
+TRANSITOUS_CONTACT=mailto:you@example.org mise run live
 ```
 
-It is never run by CI or `make test`.
+It is never run by CI or `mise run test`.
 
 ## Project rules
 

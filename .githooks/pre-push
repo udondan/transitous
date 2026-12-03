@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks before a push that the tests cover every changed line, like the patch
-# status of Codecov on the pull request. Install with `make hooks`, skip once
-# with `git push --no-verify`.
+# status of Codecov on the pull request. Install with `mise run hooks`, skip
+# once with `git push --no-verify`.
 #
 # CI measures on Linux, where llvm-cov counts lines that macOS does not, like
 # error paths after `?` or in `map_err` closures. So the check runs in a Linux

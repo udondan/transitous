@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke test against the real Transitous API, run by hand with `make live`.
+# Smoke test against the real Transitous API, run by hand with `mise run live`.
 # Sends four requests (geocode, stoptimes, plan, trip), each once, with the
 # contact from TRANSITOUS_CONTACT. Never run it in CI, in loops or unattended:
 # Transitous is run by volunteers.
