@@ -6,8 +6,8 @@
 set -euo pipefail
 
 if [[ -z ${TRANSITOUS_CONTACT:-} ]]; then
-  echo "TRANSITOUS_CONTACT is not set: your contact for the User-Agent" >&2
-  exit 1
+	echo "TRANSITOUS_CONTACT is not set: your contact for the User-Agent" >&2
+	exit 1
 fi
 
 cargo build -q -p transitous
