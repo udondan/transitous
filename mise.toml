@@ -35,3 +35,49 @@ fi
 [tasks.docker]
 description = "Build the image and add it to a Docker MCP Toolkit profile"
 depends = ["docker-build", "docker-register"]
+
+# scripts/with-toolchain.sh puts the stable toolchain of rustup first in PATH,
+# so clippy and rustfmt are the versions of CI (see the script).
+
+[tasks.build]
+description = "Build the whole workspace"
+run = "./scripts/with-toolchain.sh cargo build --workspace"
+
+[tasks.release]
+description = "Build the transitous binary in release mode"
+run = "./scripts/with-toolchain.sh cargo build --release -p transitous"
+
+[tasks.run]
+description = "Run the transitous binary"
+run = "./scripts/with-toolchain.sh cargo run -p transitous"
+
+[tasks.test]
+description = "Run the tests (TRANSITOUS_UPDATE_GOLDEN=1 updates golden files)"
+run = "./scripts/with-toolchain.sh cargo test --workspace --all-features"
+
+[tasks.lint]
+description = "cargo fmt --check and clippy, without and with all features"
+run = [
+    "./scripts/with-toolchain.sh cargo fmt --all -- --check",
+    "./scripts/with-toolchain.sh cargo clippy --workspace --all-targets -- -D warnings",
+    "./scripts/with-toolchain.sh cargo clippy --workspace --all-targets --all-features -- -D warnings",
+]
+
+[tasks.coverage]
+description = "Check that tests cover every line changed against origin/main (TRANSITOUS_COVERAGE=native uses the local toolchain)"
+run = ".githooks/pre-push"
+
+[tasks.live]
+description = "Smoke test against the real API (needs TRANSITOUS_CONTACT); by hand only, never in CI"
+run = "bash scripts/live.sh"
+
+[tasks.hooks]
+description = "Link the git hooks into the repository's shared hooks directory"
+run = """
+hooks="$(git rev-parse --path-format=absolute --git-common-dir)/hooks"
+mkdir -p "$hooks"
+for hook in pre-commit pre-push; do
+  ln -sf "../../.githooks/$hook" "$hooks/$hook"
+  echo "installed $hooks/$hook"
+done
+"""
