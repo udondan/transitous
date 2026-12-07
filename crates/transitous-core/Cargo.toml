@@ -1,6 +1,6 @@
 [package]
 name = "transitous-core"
-version = "1.0.0"
+version = "1.0.1"
 description = "Usage rules, stop resolution and connection status for the Transitous API (unofficial, not affiliated with the Transitous project)"
 keywords = ["transitous", "transit", "public-transport", "realtime"]
 categories = ["api-bindings"]

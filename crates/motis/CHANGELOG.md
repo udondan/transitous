@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/udondan/transitous/compare/motis-v1.0.0...motis-v1.1.0) (2026-12-07)
+
+
+### Features
+
+* offer post-quantum key exchange (X25519MLKEM768) on HTTPS connections ([79eabb0](https://github.com/udondan/transitous/commit/79eabb0e6be7828a2b755cd3e0725c07158087f6))
+
 ## [1.0.0](https://github.com/udondan/transitous/compare/motis-v0.1.0...motis-v1.0.0) (2026-11-27)
 
 
