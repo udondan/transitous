@@ -2,6 +2,12 @@
 
 ## [1.0.1](https://github.com/udondan/transitous/compare/transitous-core-v1.0.0...transitous-core-v1.0.1) (2026-12-07)
 
+
+### Dependencies
+
+* motis 1.1.0
+  * offer post-quantum key exchange (X25519MLKEM768) on HTTPS connections ([79eabb0](https://github.com/udondan/transitous/commit/79eabb0e6be7828a2b755cd3e0725c07158087f6))
+
 ## [1.0.0](https://github.com/udondan/transitous/compare/transitous-core-v0.1.0...transitous-core-v1.0.0) (2026-11-27)
 
 
