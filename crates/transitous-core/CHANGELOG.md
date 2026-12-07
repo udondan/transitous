@@ -1,5 +1,7 @@
 # Changelog
 
+## [1.0.1](https://github.com/udondan/transitous/compare/transitous-core-v1.0.0...transitous-core-v1.0.1) (2026-12-07)
+
 ## [1.0.0](https://github.com/udondan/transitous/compare/transitous-core-v0.1.0...transitous-core-v1.0.0) (2026-11-27)
 
 
