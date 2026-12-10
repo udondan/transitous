@@ -19,7 +19,7 @@ jiff = { version = "1.1.0", features = ["serde", "tzdb-bundle-always"] }
 motis.workspace = true
 schemars = "1.2.3"
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.156"
+serde_json = "1.0.157"
 thiserror = "2.0.21"
 toml = "1.2.3"
 tracing = { version = "0.1.44", default-features = false, features = ["std"] }
