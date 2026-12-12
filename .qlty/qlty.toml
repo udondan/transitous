@@ -1,0 +1,165 @@
+# For a guide to configuration, visit https://qlty.sh/d/config
+# Or for a full reference, visit https://qlty.sh/d/qlty-toml
+config_version = "0"
+
+exclude_patterns = [
+  "*_min.*",
+  "*-min.*",
+  "*.min.*",
+  "**/.yarn/**",
+  "**/*.d.ts",
+  "**/assets/**",
+  "**/bower_components/**",
+  "**/build/**",
+  "**/cache/**",
+  "**/config/**",
+  "**/db/**",
+  "**/deps/**",
+  "**/dist/**",
+  "**/extern/**",
+  "**/external/**",
+  "**/generated/**",
+  "**/Godeps/**",
+  "**/gradlew/**",
+  "**/mvnw/**",
+  "**/node_modules/**",
+  "**/protos/**",
+  "**/seed/**",
+  "**/target/**",
+  "**/templates/**",
+  "**/testdata/**",
+  "**/vendor/**",
+  "**/.claude/**",
+  # Recorded API responses (JSON), not code.
+  "crates/motis-sim/fixtures/**",
+  # Vendored upstream MOTIS 2 OpenAPI specification, not our file to reformat.
+  "crates/motis/openapi/openapi.yaml",
+]
+
+test_patterns = [
+  "**/test/**",
+  "**/tests/**",
+  "**/spec/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/*_test.*",
+  "**/*_spec.*",
+  "**/test_*.*",
+  "**/spec_*.*",
+]
+
+[smells]
+mode = "block"
+
+[[source]]
+name = "default"
+default = true
+
+# YAML and Markdown: the stylistic rules that would only fight the
+# hand-maintained format of the workflows and docs are turned off via the
+# [[triage]] blocks at the end of this file.
+[[plugin]]
+name = "yamllint"
+
+[[plugin]]
+name = "markdownlint"
+
+[[plugin]]
+name = "gitleaks"
+
+# Shell scripts under .github/scripts, scripts and .githooks.
+[[plugin]]
+name = "shellcheck"
+
+[[plugin]]
+name = "shfmt"
+
+# qlty doesn't detect the git hooks by their shebang, so list them by path.
+[file_types.shell]
+globs = ["*.sh", "*.bash", ".githooks/*"]
+
+# Dockerfile in the repo root.
+[[plugin]]
+name = "hadolint"
+
+# Dockerfile + configuration/secret scan. Secret scope as in the fleet
+# (config + fs-secret), no extension to fs-vuln.
+[[plugin]]
+name = "trivy"
+drivers = ["config", "fs-secret"]
+
+# Python under .github/scripts and scripts. Only the lint driver of ruff;
+# formatting is not handled by ruff in this fleet.
+[[plugin]]
+name = "ruff"
+drivers = ["lint"]
+
+[[plugin]]
+name = "bandit"
+
+# The prose in the README and docs wraps in long lines on purpose, the README
+# header is intentional inline HTML with blank lines around it, and release
+# notes repeat headings; these stylistic markdownlint rules only add noise.
+[[triage]]
+match.rules = ["markdownlint:MD013"]
+set.ignored = true
+
+[[triage]]
+match.rules = ["markdownlint:MD033"]
+set.ignored = true
+
+[[triage]]
+match.rules = ["markdownlint:MD012"]
+set.ignored = true
+
+[[triage]]
+match.rules = ["markdownlint:MD024"]
+set.ignored = true
+
+# The release-please CHANGELOGs are machine-generated; their formatting and
+# duplicate-heading findings don't apply.
+[[exclude]]
+plugins = ["markdownlint"]
+file_patterns = ["**/CHANGELOG.md"]
+
+# GitHub Actions uses the `on:` key, which yamllint reads as the truthy value
+# "on". The workflows and other YAML are hand-formatted, so line length,
+# comment spacing and the document start marker are style this project keeps
+# deliberately rather than yamllint findings to act on.
+[[triage]]
+match.rules = ["yamllint:truthy"]
+set.ignored = true
+
+[[triage]]
+match.rules = ["yamllint:line-length"]
+set.ignored = true
+
+[[triage]]
+match.rules = ["yamllint:comments"]
+set.ignored = true
+
+[[triage]]
+match.rules = ["yamllint:document-start"]
+set.ignored = true
+
+# The Docker MCP Toolkit expects exactly these label keys
+# (com.docker.desktop.mcp*), so they can't be renamed to satisfy DL3048.
+[[triage]]
+match.rules = ["hadolint:DL3048"]
+match.file_patterns = ["Dockerfile"]
+set.ignored = true
+
+# The image runs a stdio MCP server or the CLI. There is no port or process a
+# HEALTHCHECK could probe.
+[[triage]]
+match.rules = ["trivy:DS-0026"]
+match.file_patterns = ["Dockerfile"]
+set.ignored = true
+
+# musl-dev is installed with `apk add --no-cache`, which always resolves the
+# current Alpine package. Pinning a version is fragile: the pinned version
+# disappears from the index on the next Alpine update and breaks the build.
+[[triage]]
+match.rules = ["hadolint:DL3018"]
+match.file_patterns = ["Dockerfile"]
+set.ignored = true
