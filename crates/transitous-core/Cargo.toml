@@ -15,7 +15,7 @@ authors.workspace = true
 directories = "6.0.0"
 # The bundled time zone database, so times keep their zone on systems
 # without one, like a minimal container.
-jiff = { version = "1.1.0", features = ["serde", "tzdb-bundle-always"] }
+jiff = { version = "1.1.1", features = ["serde", "tzdb-bundle-always"] }
 motis.workspace = true
 schemars = "1.2.3"
 serde = { version = "1.0.229", features = ["derive"] }
