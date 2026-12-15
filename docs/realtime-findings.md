@@ -44,14 +44,14 @@ A local observer (stoptimes at four Frankfurt stops, among them Hauptwache, Haup
 
 ## Observation 2026-11-26 to 2026-12-01
 
-A collector ran every 30 minutes from 2026-11-26 20:08 UTC to 2026-12-01 21:00 UTC. Each run asked `stoptimes` (`n=100`) at four Frankfurt stops: Hauptwache (`de-DELFI_de:06412:1_G`), Hauptbahnhof (`at-Railway-Current-Reference-Data-2026_de:06412:10:16:16`), Konstablerwache (`de-DELFI_de:06412:510_G`) and, from 2026-11-27 07:00 UTC, Bockenheimer Warte (`de-DELFI_de:06412:1201`). A different fourth stop was used before that; its three samples are included in the totals below but not listed by stop. For each cancelled trip seen for the first time, the collector fetched the trip and asked `plan` from the stop to the next one, two minutes before the scheduled departure, once with `realtimeMode=REALTIME` and once with `REALTIME_ANNOTATION_ONLY` (`numItineraries=4`).
+A collector ran from 2026-11-26 20:08 UTC to 2026-12-01 21:00 UTC, every 30 minutes between 05:00 and 21:00 UTC (33 runs a day, none at night). Each run asked `stoptimes` (`n=100`) at four Frankfurt stops: Hauptwache (`de-DELFI_de:06412:1_G`), Hauptbahnhof (`at-Railway-Current-Reference-Data-2026_de:06412:10:16:16`), Konstablerwache (`de-DELFI_de:06412:510_G`) and, from 2026-11-27 07:00 UTC, Bockenheimer Warte (`de-DELFI_de:06412:1201`). A different fourth stop was used before that; its three samples are included in the totals below but not listed by stop. For each cancelled trip seen for the first time, the collector fetched the trip and asked `plan` from the stop to the next one, two minutes before the scheduled departure, once with `realtimeMode=REALTIME` and once with `REALTIME_ANNOTATION_ONLY` (`numItineraries=4`).
 
 ### Runs and calls
 
 - 167 runs: 2 on 2026-11-26 and 33 on each day from 2026-11-27 to 2026-12-01. 163 runs have data.
 - 4 runs have no data at all. In each, the collector's sandbox proxy refused the connection to the API (HTTP 403 from the proxy, not from Transitous) on the first call, a `geocode`, and the run stopped.
 - 1 run (2026-11-27 06:30 UTC) lost one `stoptimes` call to a 20 s connect timeout; its other three stops are recorded.
-- `calls.log` has 1,106 calls: 651 `stoptimes`, 300 `plan`, 150 `trip` and 4 `geocode`. 1,101 returned HTTP 200. The other 5 (the 4 `geocode` calls and the timeout) never reached the API. The API returned no HTTP error in the whole period.
+- `calls.log` has 1,106 calls: 652 `stoptimes` (651 with HTTP 200 and the timeout), 300 `plan`, 150 `trip` and 4 `geocode`. 1,101 returned HTTP 200. The other 5 (the 4 `geocode` calls and the timeout) never reached the API. The API returned no HTTP error in the whole period.
 
 ### `stoptimes`
 
@@ -151,8 +151,8 @@ The rules of `crates/transitous-core/src/status.rs` give the right status in eve
 - **Cancelled trip:** `leg.cancelled` gives `leg_cancelled`. The ride counts as having realtime data although `realTime` is `false`.
 - **Skipped stop:** `leg.cancelled` is `false`, so `leg_cancelled` would miss it, but `from.cancelled`/`pickupType: NOT_ALLOWED` gives `stop_cancelled` (`side: departure`). The same rule on the arrival side (`to.cancelled`, `dropoffType: NOT_ALLOWED`) covers a skipped alighting stop. `stoptimes` shows both types `NOT_ALLOWED` at skipped stops, but the collector did not record the arrival side in `plan`.
 - **Trip ending early:** `place.cancelled` is `false`, but `pickupType: NOT_ALLOWED` gives `stop_cancelled`, because the rules check the pickup type and not only the cancelled flag.
-- **`realTime: true` on a skipped stop:** its times equal the schedule, so no false `delayed` comes from it. It does add a delay of 0 to `max_delay_minutes`. The status is `cancelled` in any case.
-- **No false `cancelled`:** no leg that was not cancelled had `from.cancelled` or `pickupType: NOT_ALLOWED`.
+- **`realTime: true` on a skipped stop:** its recorded start time equals the schedule, so it adds no departure `delayed` reason. Leg end times were not recorded, so the arrival delay and `max_delay_minutes` of such a leg remain unconfirmed. The status is `cancelled` in any case.
+- **No false `cancelled`:** none of the 1,494 legs without a cancellation (all recorded legs except the 150 with a cancelled trip or boarding stop) had `from.cancelled` or `pickupType: NOT_ALLOWED`.
 - **Missed transfers:** the comparisons were from one stop to the next. Only 27 of the 1,615 recorded itineraries had more than one leg, and leg end times were not recorded, so they cannot confirm or refute the transfer rule.
 
 One limit is not a status rule: even with `REALTIME_ANNOTATION_ONLY`, 6 of 150 cancelled trips (4 %) were not in the result at all, because other connections ranked ahead of them on the timetable. A caller polling a connection must treat one that is missing from the result as unknown, not as fine. See [status.md](status.md#polling-a-fixed-trip).

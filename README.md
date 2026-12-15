@@ -34,9 +34,11 @@ cancellations and alerts, and sums them up in one status:
 | `unreachable` | A transfer can no longer be made, or the first ride has left |
 | `no_realtime` | No realtime data: the times are the timetable |
 
-A cancelled connection usually stays in the result, marked as cancelled,
-instead of silently dropping out. One that is missing from the result
-cannot be called fine either. `reasons` says why, like
+By default, a cancelled connection usually stays in the result, marked as
+cancelled, instead of silently dropping out (with `--realtime-routing` it
+drops out). A connection can also be missing because others rank ahead of
+it, so a usual connection that is missing from the result has unknown
+status: neither fine nor cancelled. `reasons` says why, like
 `{"kind": "transfer_missed", "leg": 2, "margin_minutes": -3}`.
 [docs/status.md](https://github.com/udondan/transitous/blob/main/docs/status.md)
 explains the rules.
