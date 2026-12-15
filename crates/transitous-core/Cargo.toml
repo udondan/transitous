@@ -26,7 +26,7 @@ tracing = { version = "0.1.44", default-features = false, features = ["std"] }
 
 [dev-dependencies]
 tempfile = "=3.27.0"
-tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "=1.54.2", features = ["macros", "rt-multi-thread"] }
 motis_sim.workspace = true
 
 [lints]
