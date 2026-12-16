@@ -26,5 +26,5 @@ workspace = true
 
 [dev-dependencies]
 axum = "=0.8.9"
-serde-saphyr = "=3.0.0"
+serde-saphyr = "=3.1.0"
 tokio = { version = "=1.54.2", features = ["macros", "net", "rt-multi-thread", "time"] }
