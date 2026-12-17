@@ -68,7 +68,7 @@ A collector ran from 2026-11-26 20:08 UTC to 2026-12-01 21:00 UTC, every 30 minu
 
 (One trip can appear at several stops.)
 
-`cancelled` marks a stop at which boarding and alighting is not possible. `tripCancelled` marks the whole trip. All three combinations seen:
+`cancelled` marks a stop at which boarding, alighting or both are not possible; `pickupType` and `dropoffType` tell which. `tripCancelled` marks the whole trip. All three combinations seen:
 
 | Entries | Trips | `tripCancelled` | `realTime` | `place.cancelled` | `pickupType` / `dropoffType` | Times | Meaning |
 | ---: | ---: | --- | --- | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Trip ending early, trimmed (ICE 1654 at Hauptbahnhof, 2026-11-27):
 | Not found in either mode | 6 | missing | missing |
 
 - With `REALTIME`, none of the 150 trips was in the results, and no leg of any result was cancelled or had a cancelled stop.
-- In every included case, `startTime` of the cancelled leg equalled `scheduledStartTime`. This also holds for the 8 skipped stops with `realTime: true`: a skipped stop has no actual time, so its delay reads as 0.
+- In every included case, `startTime` of the cancelled leg equalled `scheduledStartTime`, also for the 8 skipped stops with `realTime: true`. This was observed for these `plan` legs only: in `stoptimes`, a skipped stop can carry a propagated delay (see the S8 above).
 - `from.cancelled: true` came with `pickupType: NOT_ALLOWED` every time. None of the 1,494 other legs had either.
 - The 6 trips missing in both modes were 4 regional trains from Hauptbahnhof, a tram and a bus. Their `REALTIME_ANNOTATION_ONLY` results held other connections around the same time, for example a U5 with a change to the U8 that left at the same minute as a cancelled RB58. The router returns only the best connections by the timetable, so `REALTIME_ANNOTATION_ONLY` keeps a cancelled trip in the result only when that trip would have been among them.
 - Itinerary times confirm the earlier finding: of 610 single-ride `REALTIME_ANNOTATION_ONLY` itineraries with `realTime`, 159 had an itinerary `startTime` other than the actual start of the leg, and 158 of those equalled the scheduled start. With `REALTIME` the itinerary start equalled the actual start of the leg in 781 of 783.
@@ -150,9 +150,9 @@ The rules of `crates/transitous-core/src/status.rs` give the right status in eve
 
 - **Cancelled trip:** `leg.cancelled` gives `leg_cancelled`. The ride counts as having realtime data although `realTime` is `false`.
 - **Skipped stop:** `leg.cancelled` is `false`, so `leg_cancelled` would miss it, but `from.cancelled`/`pickupType: NOT_ALLOWED` gives `stop_cancelled` (`side: departure`). The same rule on the arrival side (`to.cancelled`, `dropoffType: NOT_ALLOWED`) covers a skipped alighting stop. `stoptimes` shows both types `NOT_ALLOWED` at skipped stops, but the collector did not record the arrival side in `plan`.
-- **Trip ending early:** `place.cancelled` is `false`, but `pickupType: NOT_ALLOWED` gives `stop_cancelled`, because the rules check the pickup type and not only the cancelled flag.
+- **Trip ending early:** only seen in `stoptimes`, not in a `plan` comparison. `place.cancelled` is `false`, but a leg boarding there would get `stop_cancelled` (`side: departure`) from `pickupType: NOT_ALLOWED`, because the rules check the pickup type and not only the cancelled flag. A leg alighting there is not affected, since `dropoffType` is `NORMAL`.
 - **`realTime: true` on a skipped stop:** its recorded start time equals the schedule, so it adds no departure `delayed` reason. Leg end times were not recorded, so the arrival delay and `max_delay_minutes` of such a leg remain unconfirmed. The status is `cancelled` in any case.
-- **No false `cancelled`:** none of the 1,494 legs without a cancellation (all recorded legs except the 150 with a cancelled trip or boarding stop) had `from.cancelled` or `pickupType: NOT_ALLOWED`.
+- **No false `cancelled` on the departure side:** none of the 1,494 legs without a cancellation (all recorded legs except the 150 with a cancelled trip or boarding stop) had `from.cancelled` or `pickupType: NOT_ALLOWED`. `to.cancelled` and `dropoffType` were not recorded, so the arrival side is unchecked.
 - **Missed transfers:** the comparisons were from one stop to the next. Only 27 of the 1,615 recorded itineraries had more than one leg, and leg end times were not recorded, so they cannot confirm or refute the transfer rule.
 
 One limit is not a status rule: even with `REALTIME_ANNOTATION_ONLY`, 6 of 150 cancelled trips (4 %) were not in the result at all, because other connections ranked ahead of them on the timetable. A caller polling a connection must treat one that is missing from the result as unknown, not as fine. See [status.md](status.md#polling-a-fixed-trip).
