@@ -148,9 +148,8 @@ change is listed under every crate whose files outside `tests/` it changes. A
 crate released together with a workspace dependency that ships with it lists
 that dependency's version and entries under "Dependencies".
 
-Pull requests are merged by squash. The commit message is the pull request
-title, or the message of the only commit when there is just one, so the title
-and every commit must be conventional commits.
+Pull requests are merged by squash, with the pull request title as the commit
+message, so the title must be a conventional commit.
 `.github/workflows/pr-conventional-title.yml` checks the title.
 
 ## Releases
