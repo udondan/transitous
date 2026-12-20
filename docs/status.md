@@ -14,8 +14,10 @@ The rules rest on how Transitous reports realtime data, see
 
 By default `trip` asks Transitous with `realtimeMode=REALTIME_ANNOTATION_ONLY`:
 the connections are found on the timetable, and realtime data is added to
-them. A connection whose train is cancelled stays in the result, marked as
-cancelled. With the default mode of the API, it would silently drop out,
+them. A connection whose train is cancelled usually stays in the result,
+marked as cancelled (for when it does not, see
+[Polling a fixed trip](#polling-a-fixed-trip)). With the default mode of the
+API, it would silently drop out,
 and a caller polling "its" connection would not learn about the
 cancellation.
 
