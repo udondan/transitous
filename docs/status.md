@@ -29,8 +29,10 @@ data and cannot be cancelled.
 
 A ride has realtime data if it has `realTime`, or if it or its boarding or
 alighting stop is cancelled. Transitous sends `realTime: false` with every
-cancellation, because a cancelled ride has no realtime times, but the
-cancellation itself is realtime data. Delays count only with `realTime`.
+cancelled trip, because a cancelled ride has no realtime times, but the
+cancellation itself is realtime data. A stop skipped by a trip that still
+runs can come with `realTime: true` or `false`. Delays count only with
+`realTime`.
 
 ## Statuses
 
@@ -53,7 +55,7 @@ included.
 | `kind` | Gives | When |
 | --- | --- | --- |
 | `leg_cancelled` | `cancelled` | The trip of the ride is cancelled (`leg.cancelled`). |
-| `stop_cancelled` | `cancelled` | Boarding (`side: departure`) or alighting (`side: arrival`) is not possible: the stop is cancelled, or its pickup or drop-off type is `NOT_ALLOWED`. A passenger who stays seated into the next leg (`interlineWithPreviousLeg`) neither alights nor boards there, so those stops don't count. |
+| `stop_cancelled` | `cancelled` | Boarding (`side: departure`) or alighting (`side: arrival`) is not possible: the stop is cancelled, or its pickup or drop-off type is `NOT_ALLOWED`. This covers a stop that a running trip skips and a trip that ends early, where the trip itself is not cancelled. A passenger who stays seated into the next leg (`interlineWithPreviousLeg`) neither alights nor boards there, so those stops don't count. |
 | `transfer_missed` | `unreachable` | The ride leaves before the previous ride arrives plus the scheduled time of the walks in between, both by their actual times. `margin_minutes` is negative. Rides that continue as the same vehicle are no transfer. |
 | `departed` | `unreachable` | The first ride left `minutes_ago` minutes ago, by its actual time. |
 | `delayed` | `delayed` | The first ride departs `minutes` off its schedule (early is negative, any whole minute counts), or the last ride arrives `minutes` late, at least the threshold. |
@@ -89,6 +91,14 @@ would:
 2. find its usual connection and look at `status`;
 3. on `cancelled` or `unreachable`, switch to an earlier connection whose
    status is `ok` or `delayed`, and read `reasons` to explain why.
+
+A cancelled trip usually stays in the result, but not always: the router
+returns only the best connections by the timetable, and when another one
+ranks ahead, the cancelled trip is left out. That happened for 6 of 150
+cancelled trips in the observation of
+[realtime-findings.md](https://github.com/udondan/transitous/blob/main/docs/realtime-findings.md).
+A usual connection that is missing from the result is therefore unknown,
+not fine.
 
 Results are cached for 60 seconds, so polling more often than once a minute
 asks Transitous nothing new. Every `plan` request counts against the daily

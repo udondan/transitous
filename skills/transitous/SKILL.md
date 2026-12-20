@@ -55,7 +55,10 @@ Always pass `-o json` for results you parse.
 `reasons` says why, with `leg` as the index in `legs`. Times have
 `scheduled`, `actual` and `delay_minutes`. When the usual connection is
 `cancelled` or `unreachable`, suggest an earlier one with status `ok` or
-`delayed` from the same result, and say why the usual one fails.
+`delayed` from the same result, and say why the usual one fails. If the
+usual connection is missing from the result, report its status as unknown,
+neither running nor cancelled: a trip can drop out when other connections
+rank ahead of it.
 
 ## Errors
 
