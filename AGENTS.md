@@ -19,3 +19,14 @@ Cargo workspace:
 
 Release notes are post-processed by `.github/scripts/release-notes-*.py`
 (scopes and the "Dependencies" entries of workspace crates).
+
+## Documentation
+
+- When a change touches what the docs describe, update every document that
+  describes it in the same change: README.md, SECURITY.md,
+  skills/transitous/SKILL.md, docs/status.md and DOCKERHUB.md (see
+  CONTRIBUTING.md).
+- DOCKERHUB.md is the page on Docker Hub, set by the publish workflow on
+  every release. Keep its quick start, variables, MCP tools, commands and
+  tags in step with the README. Docker Hub takes at most 25,000 bytes, and
+  every link must be an absolute URL.
