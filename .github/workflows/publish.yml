@@ -639,16 +639,16 @@ jobs:
       - name: Update the formula
         run: |
           version=${TAG#transitous-v}
-          bash transitous/.github/scripts/homebrew-formula.sh "${version:-0.0.0}" dist >tap/transitous.rb
-          cat tap/transitous.rb
-          cd tap
           # A run for an older release leaves a newer formula alone.
-          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' transitous.rb)
+          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' tap/transitous.rb)
           if [[ -n $TAG && -n $current && $current != "$version" \
             && $(printf '%s\n' "$current" "$version" | sort -V | tail -n 1) == "$current" ]]; then
             echo "::notice::The formula has the newer version $current already."
             exit 0
           fi
+          bash transitous/.github/scripts/homebrew-formula.sh "${version:-0.0.0}" dist >tap/transitous.rb
+          cat tap/transitous.rb
+          cd tap
           git add transitous.rb
           if git diff --cached --quiet; then
             echo "::notice::The formula is up to date."
