@@ -122,6 +122,10 @@ Keep these in step with the code they describe:
 - `skills/transitous/SKILL.md`: the agent skill.
 - `docs/status.md`: the status rules of
   `crates/transitous-core/src/status.rs`.
+- `SECURITY.md`: what is sent where, and the files kept on your machine.
+- `DOCKERHUB.md`: the page on Docker Hub (quick start, MCP tools, commands,
+  variables, tags), set on every release. At most 25,000 bytes, absolute
+  links only.
 
 `docs/realtime-findings.md` records how the live API reports realtime data
 and cancellations; the status rules build on it.
