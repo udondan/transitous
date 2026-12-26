@@ -95,7 +95,8 @@ docker run --rm -t -e TRANSITOUS_CONTACT=mailto:you@example.org \
 | `departures <stop>` | The next departures or arrivals at a stop |
 | `trip <from> <to>` | Connections, each with its status |
 | `journey <trip-id>` | A trip with all its stops |
-| `config`, `usage` | The configuration, and the requests of the last 24 hours |
+| `config show` | The settings in effect |
+| `usage` | The requests of the last 24 hours and the limits |
 | `mcp [--http [ADDR]]` | The MCP server |
 
 The [README](https://github.com/udondan/transitous#usage) lists their
@@ -124,10 +125,12 @@ stop, in its time zone, the same one the output uses. The container needs no
 least 16 characters in `TRANSITOUS_MCP_TOKEN`:
 
 ```sh
+export TRANSITOUS_MCP_TOKEN=$(openssl rand -hex 32)
 docker run -d --name transitous -p 127.0.0.1:8080:8080 \
-  -e TRANSITOUS_CONTACT=mailto:you@example.org \
-  -e TRANSITOUS_MCP_TOKEN="$(openssl rand -hex 32)" \
+  -e TRANSITOUS_CONTACT=mailto:you@example.org -e TRANSITOUS_MCP_TOKEN \
   udondan/transitous mcp --http 0.0.0.0:8080
+claude mcp add --transport http transitous http://127.0.0.1:8080/mcp \
+  --header "Authorization: Bearer $TRANSITOUS_MCP_TOKEN"
 ```
 
 It serves plain HTTP; put a TLS proxy in front of it to reach it over a
